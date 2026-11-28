@@ -19,6 +19,7 @@
   /* Native page and screen fades from personal_web_style. */
   --fade-page-out: 0.16s ease-in;
   --fade-page-in: 0.28s ease-out;
+  --fade-details: 0.26s cubic-bezier(0.2, 0, 0, 1);
 
   --radius: 8px;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -45,17 +46,19 @@ body {
 }
 
 /* The browser supplies a progressive fade for both cross-page navigation and
-   the import/workspace screen change. Unsupported browsers switch instantly. */
+   the import/workspace screen change. Unsupported browsers switch instantly.
+   The header and the footer keep the names every page of the site uses, so they
+   stay still also when moving between the website and the tools. */
 @view-transition {
   navigation: auto;
 }
 
 .app-header {
-  view-transition-name: app-header;
+  view-transition-name: site-header;
 }
 
 .app-footer {
-  view-transition-name: app-footer;
+  view-transition-name: site-footer;
 }
 
 ::view-transition-old(root) {
@@ -101,6 +104,26 @@ button {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Collapsible lists (the history, the issues of a transformation) open and close
+   smoothly: natively where interpolate-size exists, by utils/motion.ts elsewhere. */
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--fade-details),
+      content-visibility var(--fade-details) allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
 }
 
 /* Reduced motion is part of the fade protocol, not an optional override. */
