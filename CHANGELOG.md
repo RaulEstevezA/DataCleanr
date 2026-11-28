@@ -9,6 +9,7 @@ Notable changes to DataCleanr, the web and the desktop version together. The for
 - Web: the tool's icon next to its name in the introduction.
 - Web: privacy-first traffic and page-view measurement with Cloudflare Web Analytics.
 - Web: the portfolio fade when entering and leaving the page and when moving between import and workspace, with reduced-motion support.
+- Web: changing the language fades as a change of page does, the header and the footer stay still also when moving between the website and the tools, and the history and the lists of issues open and close smoothly.
 
 ## [0.1.2] - 2026-10-28
 
